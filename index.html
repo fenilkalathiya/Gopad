@@ -1,0 +1,1808 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>gopad | ૧૦૦% શુદ્ધ ગોમય (ગાયનું છાણ) અને કેમિકલ-મુક્ત પર્સનલ કેર</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Serif+Gujarati:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #5A3828;        /* Gopad Espresso Brown */
+      --primary-dark: #3B2216;
+      --accent-gold: #C8963E;    /* A2 Ghee Gold */
+      --bg-cream: #FBF7F2;       /* Sacred Paper Cream */
+      --bg-blush: #F3E6E0;       /* Flyer Soft Terracotta Tint */
+      --bg-card: #FFFFFF;
+      --text-dark: #2E1E16;
+      --text-muted: #6E5A50;
+      --herbal-green: #3E6644;   /* Natural Leaf Green */
+      --herbal-light: #EAF3EB;
+      --danger-soft: #FDF0EE;
+      --danger-text: #9E3B2E;
+      --border-soft: #E6D8CE;
+      --shadow: 0 12px 32px rgba(90, 56, 40, 0.08);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans Gujarati', 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      line-height: 1.7;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Noto Serif Gujarati', 'Cormorant Garamond', serif;
+    }
+
+    /* Announcement Bar */
+    .top-bar {
+      background: linear-gradient(90deg, var(--primary-dark), var(--primary));
+      color: #FBF7F2;
+      text-align: center;
+      padding: 8px 16px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      letter-spacing: 0.2px;
+    }
+
+    /* Sticky Header */
+    header {
+      background: rgba(251, 247, 242, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-soft);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1240px;
+      margin: auto;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .brand-logo {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .brand-logo .wordmark {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.95rem;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.6px;
+    }
+
+    .brand-logo .tagline {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 1.2px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Search Bar */
+    .search-wrapper {
+      flex: 1;
+      max-width: 440px;
+      min-width: 240px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 46px 10px 18px;
+      border-radius: 30px;
+      border: 1.5px solid var(--border-soft);
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--text-dark);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(90, 56, 40, 0.09);
+    }
+
+    .search-btn {
+      position: absolute;
+      right: 6px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .search-btn:hover { background: var(--accent-gold); }
+
+    nav ul { display: flex; list-style: none; gap: 20px; }
+    nav a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+    nav a:hover { color: var(--accent-gold); }
+
+    .cart-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 30px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      transition: background 0.2s;
+    }
+    .cart-btn:hover { background: var(--primary-dark); }
+
+    /* Hero Section */
+    .hero {
+      background: radial-gradient(circle at top right, #F6EAE3 0%, var(--bg-blush) 55%, #EAD8CE 100%);
+      padding: 64px 20px 85px;
+      border-bottom: 1px solid var(--border-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      max-width: 1200px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .hero-pills {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(200, 150, 62, 0.16);
+      color: var(--primary);
+      border: 1px solid var(--accent-gold);
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .hero-badge.green {
+      background: var(--herbal-light);
+      color: var(--herbal-green);
+      border-color: rgba(62, 102, 68, 0.35);
+    }
+
+    .hero h1 {
+      font-size: 2.85rem;
+      line-height: 1.25;
+      color: var(--primary);
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      font-size: 1.03rem;
+      color: var(--text-muted);
+      margin-bottom: 26px;
+      max-width: 570px;
+    }
+
+    .zero-chem-strip {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--herbal-green);
+    }
+
+    .zero-chem-strip span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.72);
+      padding: 5px 12px;
+      border-radius: 6px;
+      border: 1px solid rgba(62, 102, 68, 0.2);
+    }
+
+    .btn-group { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      padding: 13px 28px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      font-family: inherit;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      padding: 13px 26px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover { background: var(--primary); color: #fff; }
+
+    .hero-visual {
+      background: #fff;
+      border-radius: 22px;
+      padding: 34px 28px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      border: 1px solid var(--border-soft);
+      position: relative;
+    }
+
+    .purity-seal {
+      position: absolute;
+      top: -16px;
+      right: -12px;
+      width: 96px;
+      height: 96px;
+      background: var(--herbal-green);
+      color: #fff;
+      border-radius: 50%;
+      border: 3px dashed var(--accent-gold);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      line-height: 1.25;
+      box-shadow: 0 8px 20px rgba(62, 102, 68, 0.3);
+      transform: rotate(8deg);
+    }
+
+    .hero-visual-wood {
+      background: linear-gradient(90deg, #B88A65, #E2C6AE, #A87B57);
+      height: 24px;
+      border-radius: 50%;
+      width: 88%;
+      margin: 18px auto 0;
+      box-shadow: inset 0 -5px 10px rgba(90,56,40,0.35);
+    }
+
+    /* Trust Strip */
+    .trust-strip {
+      max-width: 1200px;
+      margin: -38px auto 50px;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-soft);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 24px 20px;
+      gap: 20px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .trust-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--bg-blush);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid var(--border-soft);
+    }
+
+    .trust-item h4 { font-size: 0.96rem; color: var(--primary); margin-bottom: 2px; }
+    .trust-item p { font-size: 0.8rem; color: var(--text-muted); line-height: 1.45; }
+
+    /* Sections */
+    .section {
+      max-width: 1200px;
+      margin: 68px auto;
+      padding: 0 20px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .section-header .eyebrow {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      letter-spacing: 1px;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .section-header h2 {
+      font-size: 2.35rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .section-header p { color: var(--text-muted); font-size: 0.98rem; max-width: 680px; margin: auto; }
+
+    /* Category Cards */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 18px;
+    }
+
+    .cat-card {
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 22px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .cat-card:hover {
+      border-color: var(--accent-gold);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+      background: var(--bg-blush);
+    }
+
+    .cat-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 12px;
+      background: var(--bg-blush);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      border: 1px solid var(--border-soft);
+    }
+
+    .cat-card h3 { font-size: 1.15rem; color: var(--primary); margin-bottom: 2px; }
+    .cat-card span { font-size: 0.78rem; color: var(--text-muted); }
+
+    /* Gomaya & Zero Chemical Comparison UI */
+    .gomaya-showcase {
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .gomaya-points {
+      list-style: none;
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .gomaya-points li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 0.92rem;
+    }
+
+    .check-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--herbal-light);
+      color: var(--herbal-green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .compare-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+    }
+
+    .compare-col {
+      padding: 24px 20px;
+    }
+
+    .compare-col.gopad-col {
+      background: var(--herbal-light);
+      border-right: 1px solid var(--border-soft);
+    }
+
+    .compare-col.chem-col {
+      background: var(--danger-soft);
+    }
+
+    .compare-col h4 {
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .compare-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.85rem;
+    }
+
+    .compare-col li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    /* Filter Tabs & Search Status */
+    .filter-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      padding: 9px 18px;
+      border-radius: 25px;
+      border: 1px solid var(--border-soft);
+      background: #fff;
+      color: var(--text-dark);
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .search-status {
+      text-align: center;
+      margin-bottom: 26px;
+      font-size: 0.92rem;
+      color: var(--primary);
+      display: none;
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 24px;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.25s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+    }
+
+    .product-img {
+      height: 225px;
+      background: linear-gradient(180deg, #F9F2EC 0%, #EFE2D6 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .tag-pill {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--herbal-green);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+
+    .chem-free-pill {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(255,255,255,0.92);
+      color: var(--herbal-green);
+      border: 1px solid rgba(62, 102, 68, 0.3);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 20px;
+    }
+
+    .mockup-bottle {
+      width: 72px;
+      height: 138px;
+      background: var(--primary);
+      border-radius: 12px 12px 8px 8px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 18px rgba(90,56,40,0.25);
+    }
+    .mockup-bottle::before {
+      content: '';
+      position: absolute;
+      top: -15px;
+      width: 26px;
+      height: 15px;
+      background: var(--accent-gold);
+      border-radius: 4px 4px 0 0;
+    }
+    .mockup-label {
+      background: #FBF7F2;
+      width: 84%;
+      padding: 8px 4px;
+      text-align: center;
+      border-radius: 4px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.25;
+    }
+
+    .mockup-soap {
+      width: 118px;
+      height: 76px;
+      background: #9E6B3B;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 18px rgba(90,56,40,0.22);
+      border: 2px solid #FBF7F2;
+    }
+
+    .product-info {
+      padding: 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-cat { font-size: 0.74rem; color: var(--accent-gold); font-weight: 700; margin-bottom: 4px; }
+    .product-title { font-size: 1.2rem; color: var(--primary); margin-bottom: 3px; line-height: 1.35; }
+    .product-en { font-size: 0.76rem; color: var(--text-muted); margin-bottom: 8px; font-family: 'Plus Jakarta Sans', sans-serif; }
+    .product-desc { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 12px; flex: 1; }
+
+    .detail-link {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: underline;
+      cursor: pointer;
+      margin-bottom: 14px;
+      display: inline-block;
+      background: none;
+      border: none;
+      text-align: left;
+      font-family: inherit;
+    }
+    .detail-link:hover { color: var(--accent-gold); }
+
+    .product-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .price { font-weight: 700; font-size: 1.08rem; color: var(--text-dark); }
+    .price span { font-size: 0.78rem; color: var(--text-muted); font-weight: 400; }
+
+    .add-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .add-btn:hover { background: var(--accent-gold); }
+
+    /* 4-Step Process Section */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .process-card {
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 24px 18px;
+      position: relative;
+    }
+
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+    }
+
+    .process-card h3 { font-size: 1.15rem; color: var(--primary); margin-bottom: 6px; }
+    .process-card p { font-size: 0.84rem; color: var(--text-muted); }
+
+    /* Combo Packs */
+    .combo-bg {
+      background: var(--bg-blush);
+      padding: 68px 20px;
+      border-top: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .combo-grid {
+      max-width: 1200px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .combo-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 26px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .combo-save {
+      display: inline-block;
+      background: #FFF3D6;
+      color: #8A5E14;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+      align-self: flex-start;
+    }
+
+    .combo-card h3 { font-size: 1.35rem; color: var(--primary); margin-bottom: 8px; }
+    .combo-card p { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 18px; flex: 1; }
+
+    /* Gau Seva Story */
+    .story-section {
+      background: var(--primary);
+      color: #FBF7F2;
+      padding: 72px 20px;
+    }
+
+    .story-inner {
+      max-width: 920px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .story-gujarati {
+      font-size: 1.45rem;
+      color: var(--accent-gold);
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .story-inner h2 { font-size: 2.5rem; margin-bottom: 16px; }
+    .story-inner p { color: #E6D8CE; font-size: 1rem; margin-bottom: 26px; }
+
+    /* Reviews & FAQ */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .review-card {
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    .stars { color: var(--accent-gold); font-size: 1rem; margin-bottom: 10px; }
+    .review-card p { font-size: 0.9rem; color: var(--text-dark); margin-bottom: 14px; }
+    .reviewer { font-size: 0.82rem; font-weight: 700; color: var(--primary); }
+
+    .faq-list {
+      max-width: 820px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      padding: 16px 20px;
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .faq-a {
+      padding: 0 20px 16px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      display: none;
+    }
+    .faq-item.open .faq-a { display: block; }
+
+    /* Footer */
+    footer {
+      background: #2E1E16;
+      color: #E6D8CE;
+      padding: 54px 20px 24px;
+    }
+
+    .footer-grid {
+      max-width: 1200px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1.3fr;
+      gap: 32px;
+      padding-bottom: 34px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    footer h4 { color: #fff; font-size: 1.08rem; margin-bottom: 14px; }
+    footer ul { list-style: none; }
+    footer li { margin-bottom: 8px; font-size: 0.88rem; }
+    footer a { color: #D4C2B7; text-decoration: none; }
+    footer a:hover { color: var(--accent-gold); }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 20px;
+      font-size: 0.82rem;
+      color: #A89488;
+    }
+
+    /* Quick View Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(46, 30, 22, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 300;
+      padding: 20px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      max-width: 560px;
+      width: 100%;
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      background: var(--bg-blush);
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: var(--primary);
+    }
+
+    /* Cart Drawer */
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: -400px;
+      width: 375px;
+      max-width: 94vw;
+      height: 100vh;
+      background: #fff;
+      box-shadow: -8px 0 30px rgba(0,0,0,0.18);
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      transition: right 0.3s ease;
+    }
+    .cart-drawer.open { right: 0; }
+    .cart-header {
+      padding: 18px 20px;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .cart-items { flex: 1; padding: 18px 20px; overflow-y: auto; }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border-soft);
+      gap: 10px;
+    }
+    .qty-controls { display: flex; align-items: center; gap: 8px; }
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-cream);
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .cart-footer {
+      padding: 18px 20px;
+      border-top: 1px solid var(--border-soft);
+      background: var(--bg-cream);
+    }
+
+    @media (max-width: 980px) {
+      .hero-inner, .gomaya-showcase { grid-template-columns: 1fr; }
+      .hero { text-align: center; }
+      .hero-pills, .zero-chem-strip, .btn-group { justify-content: center; }
+      .hero p { margin: 0 auto 20px; }
+      .trust-strip, .process-grid { grid-template-columns: repeat(2, 1fr); }
+      .trust-strip { margin-top: 20px; }
+      .category-grid { grid-template-columns: repeat(2, 1fr); }
+      .combo-grid, .reviews-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      nav { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 2.1rem; }
+      .search-wrapper { order: 3; max-width: 100%; width: 100%; }
+      .compare-box, .process-grid, .trust-strip, .footer-grid { grid-template-columns: 1fr; }
+      .gomaya-showcase { padding: 22px 16px; }
+      .purity-seal { width: 78px; height: 78px; font-size: 0.62rem; top: -10px; right: -4px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    શ્રી હરિ | ૧૦૦% શુદ્ધ ગાયના છાણ (ગોમય) અને પંચગવ્યથી નિર્મિત • ૦% કેમિકલ્સ • ₹૪૯૯ થી વધુના ઓર્ડર પર ફ્રી ડિલિવરી
+  </div>
+
+  <!-- Sticky Header with Live Search -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand-logo">
+        <span class="wordmark">gopad</span>
+        <span class="tagline">path to piousness</span>
+      </a>
+
+      <div class="search-wrapper">
+        <input
+          type="text"
+          id="search-input"
+          class="search-input"
+          placeholder="શોધો: ગોમય સાબુ, બોડી વોશ, ફેસ વોશ, હેર ઓઈલ..."
+          oninput="handleSearch()"
+          onkeydown="if(event.key==='Enter') scrollToProducts()"
+        />
+        <button class="search-btn" onclick="scrollToProducts()" title="શોધો">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="M21 21l-4.35-4.35"></path>
+          </svg>
+        </button>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="#gomaya-purity">ગોમય શુદ્ધતા</a></li>
+          <li><a href="#products">પ્રોડક્ટ્સ</a></li>
+          <li><a href="#combos">કોમ્બો પેક</a></li>
+          <li><a href="#story">ગૌ સેવા</a></li>
+        </ul>
+      </nav>
+
+      <button class="cart-btn" onclick="toggleCart()">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 01-8 0"></path>
+        </svg>
+        કાર્ટ (<span id="cart-count">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-pills">
+          <span class="hero-badge">તપોવનધામ, કચ્છ નિર્મિત</span>
+          <span class="hero-badge green">૧૦૦% ગોમય (ગાયનું છાણ) આધારિત</span>
+        </div>
+        <h1>ગાયના શુદ્ધ ગોમય અને કુદરતી ઔષધિઓથી બનેલ ૧૦૦% કેમિકલ-મુક્ત સંભાળ</h1>
+        <p>ગોપદના તમામ બોડી વોશ, ફેસ વોશ, હેર ઓઈલ અને સાબુ શુદ્ધ દેશી ગાયના છાણ (ગોમય અર્ક), પંચગવ્ય અને જડીબુટ્ટીઓમાંથી બને છે — જેમાં કોઈ પણ પ્રકારના કેમિકલનો ઉપયોગ થતો નથી.</p>
+
+        <div class="zero-chem-strip">
+          <span>✓ ૦% SLS / સલ્ફેટ</span>
+          <span>✓ ૦% પેરાબેન</span>
+          <span>✓ ૦% કૃત્રિમ સુગંધ કે રંગ</span>
+        </div>
+
+        <div class="btn-group">
+          <a href="#products" class="btn-primary">૧૦૦% શુદ્ધ પ્રોડક્ટ્સ ખરીદો</a>
+          <a href="#gomaya-purity" class="btn-outline">ગોમયના ફાયદા જાણો</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="purity-seal">
+          ૧૦૦% શુદ્ધ<br>ગોમય આધારિત<br>૦% કેમિકલ
+        </div>
+        <p style="font-size: 0.85rem; color: var(--accent-gold); font-weight: 700;">નેચરલ બાથ & બોડી કલેક્શન</p>
+        <h3 style="font-size: 1.7rem; color: var(--primary); margin: 4px 0 22px;">ગોપદ શુદ્ધ ગોમય રેન્જ</h3>
+        <div style="display:flex; justify-content:center; align-items:flex-end; gap:16px; padding: 8px 0;">
+          <div class="mockup-bottle" style="height: 148px;"><div class="mockup-label">gopad<br>ગોમય<br>બોડી વોશ</div></div>
+          <div class="mockup-bottle" style="height: 128px; background:#7A4E3A;"><div class="mockup-label">gopad<br>શુદ્ધ<br>હેર ઓઈલ</div></div>
+          <div class="mockup-soap"><div class="mockup-label">gopad<br>ગોમય સાબુ</div></div>
+        </div>
+        <div class="hero-visual-wood"></div>
+        <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 12px;">શુદ્ધ દેશી ગાયનું ગોમય • A2 ઘી • કુદરતી અર્ક</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 Purity Pillars (Crisp SVG Icons) -->
+  <div class="trust-strip">
+    <div class="trust-item">
+      <div class="trust-icon">
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        </svg>
+      </div>
+      <div>
+        <h4>૧૦૦% ગોમય આધારિત</h4>
+        <p>શુદ્ધ દેશી ગાયના છાણના અર્ક અને પંચગવ્યથી તૈયાર</p>
+      </div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M8 12l2.5 2.5L16 9"></path>
+        </svg>
+      </div>
+      <div>
+        <h4>ઝીરો કેમિકલ ગેરંટી</h4>
+        <p>SLS, પેરાબેન, સિલિકોન કે પ્રિઝર્વેટિવ બિલકુલ નહીં</p>
+      </div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+          <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+        </svg>
+      </div>
+      <div>
+        <h4>કુદરતી જડીબુટ્ટીઓ</h4>
+        <p>મુલતાની માટી, લીમડો, તુલસી અને મધનું મિશ્રણ</p>
+      </div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+        </svg>
+      </div>
+      <div>
+        <h4>ગૌ સેવામાં યોગદાન</h4>
+        <p>તમારી દરેક ખરીદી તપોવનધામ ગૌશાળાના વિકાસમાં</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section: Shop by Category -->
+  <section class="section" id="categories">
+    <div class="section-header">
+      <span class="eyebrow">કેટેગરી મુજબ શોધો</span>
+      <h2>શુદ્ધ ગોમય અને હર્બલ શ્રેણી</h2>
+      <p>કોઈપણ કેટેગરી પસંદ કરો અને ૧૦૦% કુદરતી ઉત્પાદનો જુઓ</p>
+    </div>
+
+    <div class="category-grid">
+      <div class="cat-card" onclick="selectCategoryFromCard('bodywash')">
+        <div class="cat-icon">
+          <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="7" y="6" width="10" height="15" rx="3"/><path d="M10 6V3h4v3"/></svg>
+        </div>
+        <h3>બોડી વોશ</h3>
+        <span>ગોમય અને હર્બલ</span>
+      </div>
+      <div class="cat-card" onclick="selectCategoryFromCard('facewash')">
+        <div class="cat-icon">
+          <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+        </div>
+        <h3>ફેસ વોશ</h3>
+        <span>મુલતાની અને મધ</span>
+      </div>
+      <div class="cat-card" onclick="selectCategoryFromCard('hairoil')">
+        <div class="cat-icon">
+          <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/></svg>
+        </div>
+        <h3>હેર ઓઈલ</h3>
+        <span>વાળની મજબૂતી</span>
+      </div>
+      <div class="cat-card" onclick="selectCategoryFromCard('soap')">
+        <div class="cat-icon">
+          <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="10" rx="4"/><path d="M8 12h8"/></svg>
+        </div>
+        <h3>ગોમય સાબુ</h3>
+        <span>૧૦૦% ગાયના છાણમાંથી</span>
+      </div>
+      <div class="cat-card" onclick="selectCategoryFromCard('wellness')">
+        <div class="cat-icon">
+          <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M8 3h8l1 5H7l1-5z"/><path d="M6 8h12v10a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V8z"/></svg>
+        </div>
+        <h3>આયુર્વેદ ઔષધ</h3>
+        <span>પીડાંતક અને A2 ઘી</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEW UI SECTION: Why Cow Dung (Gomaya) & Comparison -->
+  <section class="section" id="gomaya-purity">
+    <div class="gomaya-showcase">
+      <div>
+        <span style="font-size:0.78rem; font-weight:700; color:var(--herbal-green); letter-spacing:1px;">આયુર્વેદિક અને વૈજ્ઞાનિક તથ્ય</span>
+        <h2 class="serif" style="font-size:2.1rem; color:var(--primary); margin:6px 0 12px; line-height:1.25;">ગાયનું છાણ (શુદ્ધ ગોમય) ત્વચા માટે વરદાન કેમ છે?</h2>
+        <p style="font-size:0.94rem; color:var(--text-muted);">આયુર્વેદમાં ગાયના છાણને <strong>"ગોમય"</strong> કહેવામાં આવે છે, જેમાં કુદરતી એન્ટિ-બેક્ટેરિયલ અને શુદ્ધિકરણના ગુણો હોય છે. અમે તેનું વૈદિક પદ્ધતિથી શુદ્ધિકરણ કરીને કેમિકલ વગરના ઉત્પાદનો બનાવીએ છીએ.</p>
+        <ul class="gomaya-points">
+          <li><span class="check-circle">✓</span><div><strong>ત્વચાનું કુદરતી શુદ્ધિકરણ:</strong> ગોમય અર્ક ત્વચાના છિદ્રોમાંથી ધૂળ અને બેક્ટેરિયા સાફ કરી કુદરતી ચમક આપે છે.</div></li>
+          <li><span class="check-circle">✓</span><div><strong>રસાયણોની આડઅસરથી બચાવ:</strong> કેમિકલવાળા સાબુ કે ફેસ વોશની જેમ ત્વચાને રૂક્ષ કે કાળી પડવા દેતું નથી.</div></li>
+          <li><span class="check-circle">✓</span><div><strong>પંચગવ્યનું પોષણ:</strong> ગાયના ઘી, ગોમય અને મુલતાની માટીના કારણે ત્વચામાં ભેજ જળવાઈ રહે છે.</div></li>
+        </ul>
+      </div>
+
+      <div class="compare-box">
+        <div class="compare-col gopad-col">
+          <h4 style="color:var(--herbal-green);">gopad ૧૦૦% શુદ્ધ ગોમય</h4>
+          <ul>
+            <li><span style="color:var(--herbal-green); font-weight:700;">✓</span> શુદ્ધ ગાયના છાણ (ગોમય) અને અર્કથી બનેલ</li>
+            <li><span style="color:var(--herbal-green); font-weight:700;">✓</span> ૧૦૦% કેમિકલ, SLS અને પેરાબેન મુક્ત</li>
+            <li><span style="color:var(--herbal-green); font-weight:700;">✓</span> ફક્ત કુદરતી ચંદન, લીમડો અને ઘીની સુગંધ</li>
+            <li><span style="color:var(--herbal-green); font-weight:700;">✓</span> નાના બાળકોથી વડીલો સુધી સૌ માટે સુરક્ષિત</li>
+            <li><span style="color:var(--herbal-green); font-weight:700;">✓</span> પર્યાવરણ અને ગૌ-સેવાને સહાયક</li>
+          </ul>
+        </div>
+        <div class="compare-col chem-col">
+          <h4 style="color:var(--danger-text);">બજારના કેમિકલ પ્રોડક્ટ્સ</h4>
+          <ul>
+            <li><span style="color:var(--danger-text); font-weight:700;">✕</span> પેટ્રોલિયમ અને હાનિકારક સિન્થેટિક તત્વો</li>
+            <li><span style="color:var(--danger-text); font-weight:700;">✕</span> SLS અને પેરાબેન જેવા કઠોર કેમિકલ્સ</li>
+            <li><span style="color:var(--danger-text); font-weight:700;">✕</span> કૃત્રિમ પરફ્યુમ અને રાસાયણિક રંગો</li>
+            <li><span style="color:var(--danger-text); font-weight:700;">✕</span> લાંબા ગાળે ત્વચાની શુષ્કતા અને એલર્જી</li>
+            <li><span style="color:var(--danger-text); font-weight:700;">✕</span> પાણી અને જમીનનું પ્રદૂષણ</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section: Filterable & Searchable Products -->
+  <section class="section" id="products">
+    <div class="section-header">
+      <span class="eyebrow">અમારા કેમિકલ-મુક્ત ઉત્પાદનો</span>
+      <h2>ગોમય પર્સનલ કેર અને આયુર્વેદ કલેક્શન</h2>
+      <p>દરેક પ્રોડક્ટની સંપૂર્ણ શુદ્ધ સામગ્રી જોવા માટે "સામગ્રી જુઓ" પર ક્લિક કરો</p>
+    </div>
+
+    <div class="filter-tabs">
+      <button class="tab-btn active" data-cat="all" onclick="filterProducts('all', this)">બધી પ્રોડક્ટ્સ</button>
+      <button class="tab-btn" data-cat="bodywash" onclick="filterProducts('bodywash', this)">બોડી વોશ</button>
+      <button class="tab-btn" data-cat="facewash" onclick="filterProducts('facewash', this)">ફેસ વોશ</button>
+      <button class="tab-btn" data-cat="hairoil" onclick="filterProducts('hairoil', this)">હેર ઓઈલ</button>
+      <button class="tab-btn" data-cat="soap" onclick="filterProducts('soap', this)">ગોમય સાબુ</button>
+      <button class="tab-btn" data-cat="wellness" onclick="filterProducts('wellness', this)">વેલનેસ & ઔષધ</button>
+    </div>
+
+    <div id="search-status" class="search-status"></div>
+
+    <div class="product-grid" id="product-grid"></div>
+  </section>
+
+  <!-- NEW UI SECTION: 4-Step Zero-Chemical Craftsmanship -->
+  <section class="section">
+    <div class="section-header">
+      <span class="eyebrow">સંપૂર્ણ પારદર્શિતા</span>
+      <h2>કેમિકલ વગર નિર્માણના ૪ શુદ્ધ તબક્કા</h2>
+      <p>તપોવનધામ, કચ્છ ખાતે પરંપરાગત અને સ્વચ્છ પદ્ધતિથી તૈયાર થતા ઉત્પાદનો</p>
+    </div>
+    <div class="process-grid">
+      <div class="process-card">
+        <div class="step-num">૧</div>
+        <h3>દેશી ગાયનું શુદ્ધ ગોમય</h3>
+        <p>મુક્તપણે ચરતી દેશી ગીર ગાયોનું તાજું અને શુદ્ધ ગોમય (છાણ) તેમજ પંચગવ્ય એકત્રિત કરવામાં આવે છે.</p>
+      </div>
+      <div class="process-card">
+        <div class="step-num">૨</div>
+        <h3>કુદરતી શુદ્ધિકરણ અને અર્ક</h3>
+        <p>છાંયડામાં સૂકવીને અને વૈદિક પદ્ધતિથી શુદ્ધ કરીને તેમાંથી ત્વચા-મિત્ર ગોમય અર્ક અને ભસ્મ તૈયાર થાય છે.</p>
+      </div>
+      <div class="process-card">
+        <div class="step-num">૩</div>
+        <h3>ઔષધિઓ અને ઘીનું મિશ્રણ</h3>
+        <p>A2 ગાયનું ઘી, મુલતાની માટી, લીમડો, તુલસી, બ્રાહ્મી અને મધ સાથે ધીમી પ્રક્રિયાથી મિશ્રણ કરાય છે.</p>
+      </div>
+      <div class="process-card">
+        <div class="step-num">૪</div>
+        <h3>૦% કેમિકલ પેકેજિંગ</h3>
+        <p>કોઈપણ સિન્થેટિક ફોમિંગ એજન્ટ, રંગ કે પ્રિઝર્વેટિવ ઉમેર્યા વગર શુદ્ધ સ્વરૂપે તમારા સુધી પહોંચાડાય છે.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section: Combo Packs -->
+  <section class="combo-bg" id="combos">
+    <div class="section-header">
+      <span class="eyebrow">પરિવાર માટે ખાસ બચત</span>
+      <h2>૧૦૦% નેચરલ ગોમય કોમ્બો પેક</h2>
+      <p>આખા પરિવારને કેમિકલથી દૂર રાખવા માટેના બેસ્ટ વેલ્યુ પેક્સ</p>
+    </div>
+
+    <div class="combo-grid">
+      <div class="combo-card">
+        <span class="combo-save">૧૫% બચત • બેસ્ટ વેલ્યુ</span>
+        <h3>સંપૂર્ણ ગોમય સ્નાન કોમ્બો</h3>
+        <p>ચંદન-ઘી ગોમય બોડી વોશ (250ml) + મુલતાની-મધ ફેસ વોશ (100ml) + ૨ પંચગવ્ય ગોમય સાબુ.</p>
+        <div class="product-bottom">
+          <div class="price">₹૫૯૯ <span><s>₹૭૧૦</s></span></div>
+          <button class="add-btn" onclick="addCustomCombo('સંપૂર્ણ ગોમય સ્નાન કોમ્બો', 599)">+ કાર્ટમાં ઉમેરો</button>
+        </div>
+      </div>
+
+      <div class="combo-card">
+        <span class="combo-save">૧૨% બચત • હેર કેર</span>
+        <h3>કેમિકલ-મુક્ત વાળ સુરક્ષા કિટ</h3>
+        <p>બ્રાહ્મી-ભૃંગરાજ હેર ઓઈલ (200ml) + આમળા-જાસૂદ ઠંડક આપતું હેર ઓઈલ (200ml).</p>
+        <div class="product-bottom">
+          <div class="price">₹૫૮૫ <span><s>₹૬૬૯</s></span></div>
+          <button class="add-btn" onclick="addCustomCombo('કેમિકલ-મુક્ત વાળ સુરક્ષા કિટ', 585)">+ કાર્ટમાં ઉમેરો</button>
+        </div>
+      </div>
+
+      <div class="combo-card">
+        <span class="combo-save">૧૦% બચત • ફેમિલી પેક</span>
+        <h3>પવિત્ર દૈનિક પરિવાર કિટ</h3>
+        <p>લીમડો-તુલસી બોડી વોશ + હળદર-ગોમય ફેસ વોશ + ૪ ગોમય બાથિંગ સાબુ + પીડાંતક તેલ.</p>
+        <div class="product-bottom">
+          <div class="price">₹૭૯૯ <span><s>₹૮૯૦</s></span></div>
+          <button class="add-btn" onclick="addCustomCombo('પવિત્ર દૈનિક પરિવાર કિટ', 799)">+ કાર્ટમાં ઉમેરો</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section: Gau Seva Story -->
+  <section class="story-section" id="story">
+    <div class="story-inner">
+      <div class="story-gujarati">પંચગવ્યના સેવનથી ગાયોની સેવા કરીએ</div>
+      <h2>શુદ્ધતા જે રક્ષણ કરે અને ગૌ-સેવા પણ કરે</h2>
+      <p>ગોપદ (તપોવનધામ, રામપર-વેકરા, કચ્છ) ખાતે ગાયના ગોમય અને પંચગવ્યથી બનતા દરેક ઉત્પાદનનો ઉદ્દેશ્ય લોકોને કેમિકલના ઝેરથી બચાવવાનો અને દેશી ગાયોને આત્મનિર્ભર બનાવવાનો છે. તમારો દરેક ઓર્ડર ગૌ-સંવર્ધન અને પર્યાવરણ રક્ષણમાં સીધો ફાળો આપે છે.</p>
+      <a href="tel:9712188743" class="btn-outline" style="color:#fff; border-color: var(--accent-gold);">આશ્રમ / જથ્થાબંધ ઓર્ડર: +91 97121 88743</a>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="section">
+    <div class="section-header">
+      <span class="eyebrow">ગ્રાહકોનો વિશ્વાસ</span>
+      <h2>શુદ્ધતાનો સાચો અનુભવ</h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"ગાયના ગોમય અને મુલતાની માટીથી બનેલા સાબુ અને ફેસ વોશ વાપર્યા પછી કેમિકલવાળા સાબુ કાયમ માટે છોડી દીધા છે. ત્વચા ખૂબ જ નરમ રહે છે."</p>
+        <div class="reviewer">— હેતલબેન પટેલ, ભુજ</div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"કોઈપણ કૃત્રિમ સુગંધ કે કેમિકલ વગરનું બ્રાહ્મી-ભૃંગરાજ હેર ઓઈલ અસલ આયુર્વેદિક અસર આપે છે."</p>
+        <div class="reviewer">— દર્શનભાઈ શાહ, અમદાવાદ</div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"ગોપદનો બોડી વોશ અને પીડાંતક તેલ ઘરમાં બધા જ વાપરે છે. ૧૦૦% નેચરલ હોવાનો સંતોષ અને ગૌ સેવાનું પુણ્ય બંને મળે છે."</p>
+        <div class="reviewer">— પ્રજ્ઞેશભાઈ જોશી, રાજકોટ</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section">
+    <div class="section-header">
+      <span class="eyebrow">સામાન્ય પ્રશ્નો</span>
+      <h2>મૂંઝવતા પ્રશ્નોના જવાબ</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          શું ગાયના છાણ (ગોમય) થી બનેલા સાબુ કે બોડી વોશમાં છાણની વાસ આવે છે? <span>+</span>
+        </button>
+        <div class="faq-a">
+          બિલકુલ નહીં! શુદ્ધિકરણ પ્રક્રિયા બાદ તેમાં કુદરતી ચંદન, લીમડો, તુલસી અને જડીબુટ્ટીઓ ઉમેરવામાં આવે છે, જેથી તમને તાજગીભરી શુદ્ધ હર્બલ સુગંધ જ મળે છે.
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          શું આ ઉત્પાદનોમાં કોઈ પણ પ્રકારનું કેમિકલ અથવા પ્રિઝર્વેટિવ વપરાય છે? <span>+</span>
+        </button>
+        <div class="faq-a">
+          ના, ગોપદની તમામ પ્રોડક્ટ્સ ૧૦૦% કુદરતી છે. તેમાં SLS, પેરાબેન, સિલિકોન કે કોઈ પણ કૃત્રિમ રંગ/કેમિકલનો ઉપયોગ થતો નથી.
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          ઓર્ડર કેટલા દિવસમાં મળે છે અને WhatsApp પર ઓર્ડર કેવી રીતે કરવો? <span>+</span>
+        </button>
+        <div class="faq-a">
+          ગુજરાતમાં ૨–૪ દિવસમાં ડિલિવરી મળે છે. તમે કાર્ટમાં પ્રોડક્ટ્સ ઉમેરી "WhatsApp પર ઓર્ડર કન્ફર્મ કરો" બટન દબાવીને સીધો ઓર્ડર આપી શકો છો.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4 style="font-family:'Plus Jakarta Sans',sans-serif; font-size:1.6rem;">gopad</h4>
+        <p style="font-size: 0.88rem; color: #C7B4A8;">Path to Piousness. ૧૦૦% શુદ્ધ ગોમય (ગાયનું છાણ) અને પંચગવ્ય આધારિત કેમિકલ-મુક્ત સ્કિનકેર અને હેરકેર — તપોવનધામ, કચ્છ.</p>
+      </div>
+      <div>
+        <h4>પર્સનલ કેર</h4>
+        <ul>
+          <li><a href="#products" onclick="selectCategoryFromCard('bodywash')">ગોમય બોડી વોશ</a></li>
+          <li><a href="#products" onclick="selectCategoryFromCard('facewash')">નેચરલ ફેસ વોશ</a></li>
+          <li><a href="#products" onclick="selectCategoryFromCard('hairoil')">આયુર્વેદિક હેર ઓઈલ</a></li>
+          <li><a href="#products" onclick="selectCategoryFromCard('soap')">પંચગવ્ય ગોમય સાબુ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>અન્ય ઉત્પાદનો</h4>
+        <ul>
+          <li><a href="#products" onclick="selectCategoryFromCard('wellness')">પીડાંતક તેલ</a></li>
+          <li><a href="#products" onclick="selectCategoryFromCard('wellness')">શુદ્ધ A2 ગાયનું ઘી</a></li>
+          <li><a href="#gomaya-purity">ગોમય કેમ શ્રેષ્ઠ છે?</a></li>
+          <li><a href="#combos">ફેમિલી કોમ્બો પેક</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>સંપર્ક કરો</h4>
+        <ul>
+          <li>તપોવનધામ, રામપર-વેકરા, કચ્છ, ગુજરાત</li>
+          <li>ફોન / WhatsApp: +91 97121 88743</li>
+          <li>સમય: સોમ–શનિ, સવારે ૯ થી સાંજે ૭</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © ૨૦૨૬ Gopad — Path to Piousness. ૧૦૦% કુદરતી અને કેમિકલ-મુક્ત.
+    </div>
+  </footer>
+
+  <!-- Quick View Ingredients Modal -->
+  <div class="modal-overlay" id="quickview-modal" onclick="if(event.target===this) closeQuickView()">
+    <div class="modal-box" id="quickview-content"></div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-header">
+      <h3 style="font-size:1.35rem;">તમારું ગોપદ કાર્ટ</h3>
+      <button onclick="toggleCart()" style="background:none; border:none; color:#fff; font-size:1.5rem; cursor:pointer;">&times;</button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <p style="color:var(--text-muted); text-align:center; margin-top:40px;">તમારું કાર્ટ હાલ ખાલી છે.</p>
+    </div>
+    <div class="cart-footer">
+      <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:14px; font-size:1.05rem;">
+        <span>કુલ રકમ:</span>
+        <span id="cart-total">₹0</span>
+      </div>
+      <button class="btn-primary" style="width:100%;" onclick="checkoutWhatsApp()">WhatsApp પર ઓર્ડર કન્ફર્મ કરો</button>
+    </div>
+  </div>
+
+  <script>
+    const products = [
+      {
+        id: 1,
+        name: "ચંદન અને ગોમય-ઘી બોડી વોશ",
+        nameEn: "Sandalwood, Gomaya & A2 Ghee Body Wash",
+        category: "bodywash",
+        categoryLabel: "બોડી વોશ",
+        price: 299,
+        size: "250ml",
+        tag: "બેસ્ટસેલર",
+        desc: "શુદ્ધ ગોમય અર્ક, A2 ગાયના ઘી અને મૈસૂર ચંદનથી તૈયાર કેમિકલ-મુક્ત બોડી વોશ.",
+        ingredients: "શુદ્ધ ગાયના છાણ (ગોમય) નો અર્ક, A2 ગીર ગાયનું ઘી, ચંદન તેલ, કુદરતી રીઠા-શિકાકાઈ બેઝ.",
+        type: "bottle",
+        keywords: "body wash બોડી વોશ chandan sandalwood ghee gomaya cow dung છાણ ગોમય natural"
+      },
+      {
+        id: 2,
+        name: "લીમડો અને ગોમય શુદ્ધિકરણ બોડી વોશ",
+        nameEn: "Neem, Tulsi & Gomaya Body Wash",
+        category: "bodywash",
+        categoryLabel: "બોડી વોશ",
+        price: 279,
+        size: "250ml",
+        tag: "એન્ટિ-બેક્ટેરિયલ",
+        desc: "ગોમય, લીમડો અને તુલસીના ગુણોથી ત્વચાના રોગો અને ખંજવાળથી રક્ષણ આપતું શુદ્ધ સ્નાન જેલ.",
+        ingredients: "શુદ્ધ ગોમય અર્ક, લીમડાના પાનનો અર્ક, તુલસી, કુંવારપાઠું (એલોવેરા) અને રીઠા.",
+        type: "bottle",
+        keywords: "body wash બોડી વોશ neem tulsi લીમડો તુલસી gomaya cow dung છાણ ગોમય natural"
+      },
+      {
+        id: 3,
+        name: "ગોમય, મુલતાની અને મધ ફેસ વોશ",
+        nameEn: "Gomaya, Multani Mitti & Honey Face Wash",
+        category: "facewash",
+        categoryLabel: "ફેસ વોશ",
+        price: 220,
+        size: "100ml",
+        tag: "ગ્લો આપનાર",
+        desc: "ચહેરાનું વધારાનું તેલ અને ખીલ દૂર કરી ત્વચાને કુદરતી રીતે ચમકદાર બનાવે છે.",
+        ingredients: "શુદ્ધ ગોમય જળ, મુલતાની માટી, શુદ્ધ વન્ય મધ, ગુલાબજળ અને ગાયનું દૂધ.",
+        type: "bottle",
+        keywords: "face wash ફેસ વોશ multani mitti honey મુલતાની માટી મધ gomaya cow dung છાણ ગોમય"
+      },
+      {
+        id: 4,
+        name: "હળદર અને પંચગવ્ય ઉબટન ફેસ વોશ",
+        nameEn: "Haldi & Panchagavya Ubtan Face Wash",
+        category: "facewash",
+        categoryLabel: "ફેસ વોશ",
+        price: 249,
+        size: "100ml",
+        tag: "તેજસ્વી ત્વચા",
+        desc: "પંચગવ્ય અને હળદર-ચણાના લોટના પરંપરાગત ગુણો ધરાવતો ૧૦૦% કુદરતી ફેસ વોશ.",
+        ingredients: "પંચગવ્ય (ગોમય અર્ક, ઘી, દૂધ), કસ્તુરી હળદર, ચંદન પાવડર અને બદામ તેલ.",
+        type: "bottle",
+        keywords: "face wash ફેસ વોશ haldi turmeric ubtan હળદર ઉબટન panchagavya gomaya cow dung છાણ"
+      },
+      {
+        id: 5,
+        name: "બ્રાહ્મી અને ભૃંગરાજ પોષક હેર ઓઈલ",
+        nameEn: "Brahmi & Bhringraj 100% Herbal Hair Oil",
+        category: "hairoil",
+        categoryLabel: "હેર ઓઈલ",
+        price: 349,
+        size: "200ml",
+        tag: "વાળ ખરતા અટકાવે",
+        desc: "મીનરલ ઓઈલ કે કેમિકલ વગર, શુદ્ધ તલ-નાળિયેર તેલમાં ઔષધિઓ પકવીને બનાવેલ તેલ.",
+        ingredients: "શુદ્ધ કાળા તલનું તેલ, નાળિયેર તેલ, બ્રાહ્મી, ભૃંગરાજ, પંચગવ્ય ઘી અને જાસૂદ.",
+        type: "bottle",
+        keywords: "hair oil હેર ઓઈલ તેલ brahmi bhringraj બ્રાહ્મી ભૃંગરાજ natural chemical free"
+      },
+      {
+        id: 6,
+        name: "આમળા અને જાસૂદ ઠંડક હેર ઓઈલ",
+        nameEn: "Amla & Hibiscus Cooling Hair Oil",
+        category: "hairoil",
+        categoryLabel: "હેર ઓઈલ",
+        price: 320,
+        size: "200ml",
+        tag: "માથામાં ઠંડક",
+        desc: "વાળને અકાળે સફેદ થતા અટકાવે છે અને મૂળને કુદરતી પોષણ આપે છે.",
+        ingredients: "તાજા આમળાનો રસ, જાસૂદના ફૂલ, મીઠો લીમડો, કોલ્ડ-પ્રેસ્ડ કોપરેલ અને મંજીષ્ઠા.",
+        type: "bottle",
+        keywords: "hair oil હેર ઓઈલ તેલ amla hibiscus આમળા જાસૂદ natural"
+      },
+      {
+        id: 7,
+        name: "શુદ્ધ ગોમય અને મુલતાની હર્બલ સાબુ",
+        nameEn: "Pure Cow Dung (Gomaya) & Multani Soap",
+        category: "soap",
+        categoryLabel: "ગોમય સાબુ",
+        price: 95,
+        size: "100g",
+        tag: "૧૦૦% ગોમય સાબુ",
+        desc: "શુદ્ધ દેશી ગાયના છાણ (ગોમય), મુલતાની માટી અને ઘીમાંથી હાથથી બનાવેલો કેમિકલ-મુક્ત સાબુ.",
+        ingredients: "શુદ્ધ દેશી ગાયનું ગોમય (છાણ), મુલતાની માટી, ગાયનું A2 ઘી, નાળિયેર તેલ અને લીમડાનું તેલ.",
+        type: "soap",
+        keywords: "soap સાબુ cow dung gomaya છાણ ગોમય ગોબર panchagavya multani પંચગવ્ય મુલતાની"
+      },
+      {
+        id: 8,
+        name: "ગોપદ પંચગવ્ય મધ-ચંદન ગોમય સાબુ",
+        nameEn: "Gopad Panchagavya Honey & Chandan Soap",
+        category: "soap",
+        categoryLabel: "ગોમય સાબુ",
+        price: 110,
+        size: "100g",
+        tag: "ત્વચાની કોમળતા",
+        desc: "સંવેદનશીલ ત્વચા માટે ગાયના ગોમય, મધ અને ચંદનમાંથી બનાવેલ પવિત્ર સ્નાન સાબુ.",
+        ingredients: "શુદ્ધ ગોમય ભસ્મ/અર્ક, વન્ય મધ, ચંદન પાવડર, ગાયનું દૂધ અને ઓલિવ-નાળિયેર તેલ.",
+        type: "soap",
+        keywords: "soap સાબુ honey chandan મધ ચંદન cow dung gomaya છાણ ગોમય"
+      },
+      {
+        id: 9,
+        name: "ગોપદ પીડાંતક તેલ (બાહ્ય ઉપયોગ માટે)",
+        nameEn: "Gopad Peedantak Ayurvedic Pain Oil",
+        category: "wellness",
+        categoryLabel: "વેલનેસ & ઔષધ",
+        price: 180,
+        size: "50ml",
+        tag: "દુખાવામાં રાહત",
+        desc: "માથાનો દુખાવો, સાંધાનો દુખાવો, કમર અને નાકના બંધ થવામાં ૧૦૦% કુદરતી રાહત.",
+        ingredients: "ગાયનું પંચગવ્ય ઘી, નિર્ગુંડી, ગંધપુરા, કપૂર, અજમો અને ફુદીનાનું સત્વ.",
+        type: "bottle",
+        keywords: "wellness ઔષધ peedantak પીડાંતક દુખાવો pain oil natural"
+      },
+      {
+        id: 10,
+        name: "શુદ્ધ દેશી ગાયનું A2 બિલોના ઘી",
+        nameEn: "Gopad Natural A2 Cow Ghee",
+        category: "wellness",
+        categoryLabel: "વેલનેસ & ઔષધ",
+        price: 850,
+        size: "500ml",
+        tag: "શુદ્ધ A2 ઘી",
+        desc: "તપોવનધામ ગૌશાળાની ગાયોના દૂધમાંથી વૈદિક બિલોના પદ્ધતિથી તૈયાર શુદ્ધ ઘી.",
+        ingredients: "૧૦૦% શુદ્ધ દેશી ગીર ગાયના દૂધનું દહીં વલોવીને બનાવેલું બિલોના ઘી.",
+        type: "bottle",
+        keywords: "wellness ghee ઘી a2 cow ghee ગાયનું ઘી natural"
+      }
+    ];
+
+    let activeCategory = "all";
+    let searchQuery = "";
+    let cart = [];
+
+    function renderProducts() {
+      const grid = document.getElementById("product-grid");
+      const statusEl = document.getElementById("search-status");
+
+      const filtered = products.filter(p => {
+        const matchesCat = activeCategory === "all" || p.category === activeCategory;
+        if (!searchQuery) return matchesCat;
+
+        const q = searchQuery.toLowerCase();
+        const haystack = `${p.name} ${p.nameEn} ${p.categoryLabel} ${p.desc} ${p.ingredients} ${p.keywords}`.toLowerCase();
+        return matchesCat && haystack.includes(q);
+      });
+
+      if (searchQuery) {
+        statusEl.style.display = "block";
+        statusEl.innerHTML = `<strong>“${searchQuery}”</strong> માટે <strong>${filtered.length}</strong> પરિણામો મળ્યા • <a href="javascript:void(0)" onclick="clearSearch()" style="color:var(--accent-gold); font-weight:700;">સર્ચ દૂર કરો</a>`;
+      } else {
+        statusEl.style.display = "none";
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align:center; padding: 40px 20px; background:#fff; border-radius:14px; border:1px solid var(--border-soft);">
+            <h3 style="color:var(--primary); margin-bottom:8px;">કોઈ પ્રોડક્ટ મળી નથી</h3>
+            <p style="color:var(--text-muted); margin-bottom:16px;">કૃપા કરીને અન્ય શબ્દથી શોધો અથવા બધી પ્રોડક્ટ્સ જુઓ.</p>
+            <button class="btn-primary" onclick="clearSearch()">બધી પ્રોડક્ટ્સ જુઓ</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => `
+        <div class="product-card">
+          <div class="product-img">
+            <span class="tag-pill">${p.tag}</span>
+            <span class="chem-free-pill">૦% કેમિકલ</span>
+            ${p.type === "soap"
+              ? `<div class="mockup-soap"><div class="mockup-label">gopad<br>${p.categoryLabel}</div></div>`
+              : `<div class="mockup-bottle"><div class="mockup-label">gopad<br>${p.categoryLabel}</div></div>`
+            }
+          </div>
+          <div class="product-info">
+            <div class="product-cat">${p.categoryLabel} • ૧૦૦% કુદરતી</div>
+            <h3 class="product-title">${p.name}</h3>
+            <div class="product-en">${p.nameEn}</div>
+            <p class="product-desc">${p.desc}</p>
+            <button class="detail-link" onclick="openQuickView(${p.id})">શુદ્ધ સામગ્રી અને વિગત જુઓ →</button>
+            <div class="product-bottom">
+              <div class="price">₹${p.price} <span>/ ${p.size}</span></div>
+              <button class="add-btn" onclick="addToCart(${p.id})">+ ઉમેરો</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openQuickView(id) {
+      const p = products.find(item => item.id === id);
+      const modal = document.getElementById("quickview-modal");
+      const content = document.getElementById("quickview-content");
+
+      content.innerHTML = `
+        <button class="modal-close" onclick="closeQuickView()">&times;</button>
+        <span style="display:inline-block; background:var(--herbal-light); color:var(--herbal-green); font-size:0.75rem; font-weight:700; padding:4px 10px; border-radius:20px; margin-bottom:10px;">
+          ૧૦૦% ગોમય & નેચરલ • ૦% કેમિકલ
+        </span>
+        <h2 class="serif" style="color:var(--primary); font-size:1.75rem; margin-bottom:4px;">${p.name}</h2>
+        <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:14px;">${p.nameEn} (${p.size})</p>
+        <p style="font-size:0.94rem; margin-bottom:16px;">${p.desc}</p>
+
+        <div style="background:var(--bg-cream); border:1px solid var(--border-soft); border-radius:12px; padding:14px; margin-bottom:14px;">
+          <h4 style="color:var(--primary); font-size:0.92rem; margin-bottom:4px;">શુદ્ધ કુદરતી સામગ્રી (Ingredients):</h4>
+          <p style="font-size:0.86rem; color:var(--text-dark);">${p.ingredients}</p>
+        </div>
+
+        <div style="background:var(--herbal-light); border-radius:12px; padding:12px 14px; margin-bottom:20px; font-size:0.82rem; color:var(--herbal-green); font-weight:600;">
+          ✓ કોઈ SLS નહીં • ✓ કોઈ પેરાબેન નહીં • ✓ કોઈ કૃત્રિમ રંગ કે સિન્થેટિક સુગંધ નહીં
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div class="price" style="font-size:1.3rem;">₹${p.price} <span>/ ${p.size}</span></div>
+          <button class="btn-primary" onclick="addToCart(${p.id}); closeQuickView();">કાર્ટમાં ઉમેરો</button>
+        </div>
+      `;
+      modal.classList.add("open");
+    }
+
+    function closeQuickView() {
+      document.getElementById("quickview-modal").classList.remove("open");
+    }
+
+    function filterProducts(cat, btn) {
+      activeCategory = cat;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderProducts();
+    }
+
+    function selectCategoryFromCard(cat) {
+      activeCategory = cat;
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.cat === cat);
+      });
+      renderProducts();
+      document.getElementById("products").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function handleSearch() {
+      searchQuery = document.getElementById("search-input").value.trim();
+      if (searchQuery) {
+        activeCategory = "all";
+        document.querySelectorAll(".tab-btn").forEach(b => {
+          b.classList.toggle("active", b.dataset.cat === "all");
+        });
+      }
+      renderProducts();
+    }
+
+    function scrollToProducts() {
+      handleSearch();
+      document.getElementById("products").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function clearSearch() {
+      document.getElementById("search-input").value = "";
+      searchQuery = "";
+      activeCategory = "all";
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.cat === "all");
+      });
+      renderProducts();
+    }
+
+    function addToCart(id) {
+      const item = products.find(p => p.id === id);
+      const existing = cart.find(c => c.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ id: item.id, name: item.name, price: item.price, size: item.size, qty: 1 });
+      updateCartUI();
+      if (!document.getElementById("cart-drawer").classList.contains("open")) toggleCart();
+    }
+
+    function addCustomCombo(comboName, comboPrice) {
+      const comboId = "combo-" + comboName;
+      const existing = cart.find(c => c.id === comboId);
+      if (existing) existing.qty += 1;
+      else cart.push({ id: comboId, name: comboName, price: comboPrice, size: "Combo", qty: 1 });
+      updateCartUI();
+      if (!document.getElementById("cart-drawer").classList.contains("open")) toggleCart();
+    }
+
+    function changeQty(idx, delta) {
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const count = cart.reduce((sum, i) => sum + i.qty, 0);
+      const total = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+      document.getElementById("cart-count").innerText = count;
+      document.getElementById("cart-total").innerText = "₹" + total;
+
+      const list = document.getElementById("cart-items");
+      if (cart.length === 0) {
+        list.innerHTML = `<p style="color:var(--text-muted); text-align:center; margin-top:40px;">તમારું કાર્ટ હાલ ખાલી છે.</p>`;
+        return;
+      }
+
+      list.innerHTML = cart.map((item, idx) => `
+        <div class="cart-item">
+          <div style="flex:1;">
+            <strong style="font-size:0.9rem; color:var(--primary);">${item.name}</strong><br>
+            <small style="color:var(--text-muted);">₹${item.price} (${item.size})</small>
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="changeQty(${idx}, -1)">-</button>
+            <span style="font-weight:600; min-width:18px; text-align:center;">${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleCart() {
+      document.getElementById("cart-drawer").classList.toggle("open");
+    }
+
+    function toggleFaq(btn) {
+      const item = btn.parentElement;
+      const isOpen = item.classList.contains("open");
+      document.querySelectorAll(".faq-item").forEach(i => {
+        i.classList.remove("open");
+        i.querySelector("span").innerText = "+";
+      });
+      if (!isOpen) {
+        item.classList.add("open");
+        btn.querySelector("span").innerText = "−";
+      }
+    }
+
+    function checkoutWhatsApp() {
+      if (cart.length === 0) return alert("કૃપા કરીને પહેલા કાર્ટમાં પ્રોડક્ટ ઉમેરો.");
+      let msg = "નમસ્તે ગોપદ ટીમ! હું નીચે મુજબના ૧૦૦% કુદરતી ગોમય ઉત્પાદનોનો ઓર્ડર આપવા માંગુ છું:\n\n";
+      cart.forEach(i => msg += `• ${i.name} (${i.size}) x ${i.qty} = ₹${i.price * i.qty}\n`);
+      const total = cart.reduce((s, i) => s + (i.price * i.qty), 0);
+      msg += `\nકુલ રકમ: ₹${total}`;
+      window.open(`https://wa.me/919712188743?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    renderProducts();
+  </script>
+</body>
+</html>
